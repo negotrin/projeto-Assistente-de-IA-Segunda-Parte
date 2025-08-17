@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Assistente de IA - Gemini</title>
+
+    
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        margin: 0;
+        padding: 0;
+        background: #f2f4f8;
+        color: #333;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: auto;
+        padding: 20px;
+      }
+
+      .titulo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 1.8rem;
+      }
+
+      .formulario-pergunta {
+        margin: 20px 0;
+      }
+
+      textarea {
+        width: 100%;
+        padding: 12px;
+        font-size: 1rem;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        resize: none;
+      }
+
+      #char-count {
+        display: block;
+        margin-top: 5px;
+        font-size: 0.9rem;
+        color: #666;
+      }
+
+      .botoes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      button {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 16px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 1rem;
+        transition: transform 0.2s ease, background 0.3s ease;
+      }
+
+      button:hover {
+        transform: scale(1.05);
+      }
+
+      #btn-perguntar {
+        background: #007bff;
+        color: white;
+      }
+
+      #btn-limpar {
+        background: #dc3545;
+        color: white;
+      }
+
+      #btn-copiar {
+        background: #28a745;
+        color: white;
+      }
+
+      #btn-limpar-resposta {
+        background: #ffc107;
+        color: black;
+      }
+
+      #container-resposta {
+        margin-top: 20px;
+        padding: 15px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        display: none;
+        animation: fadeIn 0.5s ease;
+      }
+
+      .resposta-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      
+      @media (max-width: 600px) {
+        textarea {
+          font-size: 0.9rem;
+        }
+        button {
+          flex: 1 1 100%;
+          justify-content: center;
+        }
+        .titulo {
+          font-size: 1.4rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <header class="cabecalho">
+        <h1 class="titulo"><span>🤖</span> Assistente de IA</h1>
+      </header>
+
+      <main class="conteudo">
+        <div class="formulario-pergunta">
+          <label for="pergunta">Faça sua pergunta:</label>
+          <textarea
+            id="pergunta"
+            rows="4"
+            placeholder="Digite sua pergunta aqui..."
+            maxlength="500"
+          ></textarea>
+          <span id="char-count">0/500</span>
+        </div>
+
+        <div class="botoes">
+          <button id="btn-perguntar">
+            <i class="fas fa-paper-plane"></i> Perguntar
+          </button>
+          <button id="btn-limpar">
+            <i class="fas fa-eraser"></i> Limpar
+          </button>
+          <button id="btn-limpar-resposta">
+            <i class="fas fa-trash"></i> Limpar Resposta
+          </button>
+          <button id="btn-copiar">
+            <i class="fas fa-copy"></i> Copiar Resposta
+          </button>
+        </div>
+
+        <section id="container-resposta">
+          <div class="resposta-header">
+            <h4>Resposta da IA:</h4>
+            <span
+              id="feedback-copiar"
+              style="display: none; color: green; font-size: 14px"
+            >
+              Copiado! ✅
+            </span>
+          </div>
+          <p><strong>Pergunta:</strong> <span id="pergunta-exibida"></span></p>
+          <div id="resposta"></div>
+        </section>
+      </main>
+    </div>
+<script src="script.js"></script>
+
+  </body>
+</html>
